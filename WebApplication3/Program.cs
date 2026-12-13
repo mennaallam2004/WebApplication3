@@ -3,6 +3,10 @@ using WebApplication3.Repository.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using WebApplication3.Contexts;
 using WebApplication3.Entities;
+using WebApplication3.Services.Classes;
+using WebApplication3.Services.Interfaces;
+using WebApplication3.Profiles;
+
 
 namespace WebApplication3
 {
@@ -21,6 +25,13 @@ namespace WebApplication3
             });
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
+            builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddAutoMapper(config =>
+            {
+                config.AddProfile(new MappingProfile());
+            });
             #endregion
 
             var app = builder.Build();

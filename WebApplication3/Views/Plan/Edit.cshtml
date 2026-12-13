@@ -1,4 +1,4 @@
-﻿@model UpdateViewModel
+﻿@model WebApplication3.ViewModel.Plan.UpdateViewModel
 <div class="page-head">
     <div>
         <h1 class="page-title">Edit plan</h1>
@@ -27,7 +27,7 @@
             <div class="field">
                 <label asp-for="DurationDays"></label>
                 <div class="input-group-r">
-                    <input type="number" min="1" max="365" class="input-r" />
+                    <input asp-for="DurationDays"type="number" min="1" max="365" class="input-r" />
                     <span class="addon">days</span>
                 </div>
                 <span asp-validation_for="DurationDays" class="field-error"></span>
@@ -41,7 +41,12 @@
     </div>
 
     <div class="form-actions">
-        <a class="btn-r btn-ghost-r">Cancel</a>
+        <a asp-action="Index" class="btn-r btn-ghost-r">Cancel</a>
         <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Save plan</button>
     </div>
 </form>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+
+}
