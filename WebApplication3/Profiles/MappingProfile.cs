@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using WebApplication3.Entities;
 using WebApplication3.ViewModel.Members;
+using WebApplication3.ViewModel.MemberShip;
 namespace WebApplication3.Profiles
 {
     public class MappingProfile: Profile
@@ -8,6 +9,7 @@ namespace WebApplication3.Profiles
         public MappingProfile()
         {
             MapMember();
+            MapMemberShip();
         }
 
         private void MapMember()
@@ -50,6 +52,14 @@ namespace WebApplication3.Profiles
 });
 
         }
-       
+        private void MapMemberShip()
+        {
+            CreateMap<MemberShip,MemberShipViewModel>()
+               .ForMember(d => d.MemberName, O => O.MapFrom(s => s.Member.Name))
+                .ForMember(d => d.PlanName, O => O.MapFrom(s => s.Plan.Name));
+
+            CreateMap<Member, MeberSelectListViewModel>();
+            CreateMap<Plan, PlanSelectListViewModel>();
+        }
     }
 }

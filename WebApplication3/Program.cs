@@ -27,7 +27,9 @@ namespace WebApplication3
             builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
             builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<IMemberShipService, MemberShipService>();
             builder.Services.AddAutoMapper(config =>
             {
                 config.AddProfile(new MappingProfile());

@@ -1,7 +1,8 @@
-﻿using WebApplication3.Entities;
-using WebApplication3.Repository.Interfaces;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 using WebApplication3.Contexts;
+using WebApplication3.Entities;
+using WebApplication3.Repository.Interfaces;
 namespace WebApplication3.Repository.Classes
 {
     public class PlanRepository : IPlanRepository
@@ -11,7 +12,7 @@ namespace WebApplication3.Repository.Classes
         {
             _dbContext = dbContext;
         }
-        public async Task<IEnumerable<Plan>> GetAllAsync(CancellationToken ct = default)
+        public async Task<IEnumerable<Plan>> GetAllAsync(Expression<Func<Plan, bool>>? predicate = null, CancellationToken ct = default)
         {
             return await _dbContext.Plans.AsNoTracking().ToListAsync();
         }
